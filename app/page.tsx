@@ -1,0 +1,179 @@
+import Link from 'next/link';
+import {
+  ArrowRight, ArrowUpRight, BarChart3, Code2, FileText, LayoutDashboard,
+  Megaphone, Sparkles, Users, Workflow, type LucideIcon,
+} from 'lucide-react';
+import Nav from './nav';
+import Footer from './footer';
+import Projects from './projects';
+import { services, siteName } from '@/lib/content';
+
+const serviceIcons: Partial<Record<string, LucideIcon>> = {
+  'digital-marketing': Megaphone,
+  'web-development': Code2,
+  automation: Workflow,
+  crm: Users,
+  billing: FileText,
+  analytics: BarChart3,
+};
+
+const previewNavigation = [
+  { label: 'Overview', icon: LayoutDashboard },
+  { label: 'CRM & leads', icon: Users },
+  { label: 'Invoices', icon: FileText },
+  { label: 'Automation', icon: Workflow },
+  { label: 'Reports', icon: BarChart3 },
+];
+
+const team = [
+  { name: 'Ujjwal Kumar', role: 'Digital Marketer', experience: '5+ years' },
+  { name: 'Pursottam Kumar', role: 'Web Developer', experience: '3+ years' },
+  { name: 'Shekhar Kumar', role: 'Web Developer', experience: '3.5 years' },
+  { name: 'Sakshi Sukla', role: 'Sales', experience: '2+ years' },
+  { name: 'Ankit Kumar', role: 'Web Developer', experience: '1+ year' },
+  { name: 'Ranjit Kumar', role: 'Digital Marketer', experience: '2+ years' },
+  { name: 'Golu Sing', role: 'Web Developer', experience: '1+ year' },
+];
+
+function WorkspacePreview() {
+  return (
+    <figure className="preview">
+      <div aria-hidden="true">
+        <div className="previewtop">
+          <div className="window-dots"><i /><i /><i /></div>
+          <small>{siteName} / Overview</small>
+          <LayoutDashboard size={15} />
+        </div>
+        <div className="previewbody">
+          <aside>
+            <b>Workspace</b>
+            {previewNavigation.map(({ label, icon: Icon }, index) => (
+              <div key={label} className={index === 0 ? 'preview-active' : undefined}>
+                <Icon size={13} /><span>{label}</span>
+              </div>
+            ))}
+          </aside>
+          <div className="previewmain">
+            <h2>Business overview</h2>
+            <div className="mini-grid">
+              {[['Revenue', '₹84,500'], ['Leads', '248'], ['Conversion', '24%']].map(([label, value]) => (
+                <div key={label}><small>{label}</small><strong>{value}</strong></div>
+              ))}
+            </div>
+            <div className="graph">
+              <div className="graph-heading"><b>Revenue activity</b><small>Last 10 weeks</small></div>
+              <div className="bars">
+                {[28, 42, 35, 57, 48, 72, 60, 88, 76, 94].map((height, index) => (
+                  <i key={index} style={{ height: `${height}%` }} />
+                ))}
+              </div>
+            </div>
+            <div className="previewfoot"><span><i /> Workflow active</span><small>New lead → Create task</small></div>
+          </div>
+        </div>
+      </div>
+      <figcaption className="sample">Illustrative workspace preview</figcaption>
+    </figure>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Nav />
+      <main>
+        <div className="hero-backdrop">
+          <section className="hero wrap">
+            <div>
+              <span className="eyebrow hero-label"><Sparkles size={15} aria-hidden="true" /> Digital services & business software</span>
+              <h1>Build smarter.<br />Automate better.<br /><em>Grow faster.</em></h1>
+              <p className="intro">Grow your business with web development, digital marketing, and one workspace for CRM, billing, and automation.</p>
+              <div className="actions">
+                <Link className="btn" href="/contact">Book a consultation <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                <Link className="btn outline" href="/dashboard">Explore workspace <ArrowRight size={16} aria-hidden="true" /></Link>
+              </div>
+            </div>
+            <WorkspacePreview />
+          </section>
+          <nav className="wrap capability-links" aria-label="Featured services">
+            {services.slice(0, 4).map(service => {
+              const Icon = serviceIcons[service.slug] ?? Sparkles;
+              return (
+                <Link key={service.slug} href={`/services/${service.slug}`}>
+                  <Icon size={19} aria-hidden="true" /> {service.title}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        <section id="services" className="wrap section">
+          <span className="eyebrow">Services</span>
+          <h2>One partner for <em>digital growth.</em></h2>
+          <p className="muted">Services and software designed to work together.</p>
+          <div className="cards">
+            {services.map(service => {
+              const Icon = serviceIcons[service.slug] ?? Sparkles;
+              return (
+                <Link className="service card" key={service.slug} href={`/services/${service.slug}`}>
+                  <span className="serviceicon"><Icon size={22} aria-hidden="true" /></span>
+                  <h3>{service.title}</h3>
+                  <p>{service.desc}</p>
+                  <b>Explore solution <ArrowUpRight size={15} aria-hidden="true" /></b>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="products" className="dark">
+          <div className="wrap section">
+            <span className="eyebrow">{siteName} Workspace</span>
+            <h2>Run your business in <em>one workspace.</em></h2>
+            <div className="cards product-cards">
+              {services.slice(2).map(service => (
+                <Link className="service card" href={`/services/${service.slug}`} key={service.slug}>
+                  <h3>{service.title}</h3>
+                  <p>{service.desc}</p>
+                  <b>Learn more <ArrowUpRight size={15} aria-hidden="true" /></b>
+                </Link>
+              ))}
+            </div>
+            <Link className="btn" href="/login?signup=1">Create your workspace <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div>
+        </section>
+
+        <Projects />
+
+        <section id="process" className="wrap section">
+          <span className="eyebrow">How it works</span>
+          <h2>From idea to impact.</h2>
+          <ol className="cards process-list">
+            {['Discover your goals', 'Build the right solution', 'Launch, measure and improve'].map((step, index) => (
+              <li className="card" key={step}><span className="serviceicon" aria-hidden="true">{index + 1}</span><h3>{step}</h3></li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="team" className="wrap section team-section" aria-labelledby="team-heading">
+          <h2 id="team-heading">Our <em>Team</em></h2>
+          <ul className="cards team-grid" role="list">
+            {team.map(({ name, role, experience }) => (
+              <li className="card team-card" key={name}>
+                <span className="team-initials" aria-hidden="true">
+                  {name.split(' ').map(part => part[0]).join('')}
+                </span>
+                <h3>{name}</h3>
+                <p className="team-role">{role}</p>
+                <p className="team-experience">{experience} of experience</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+      </main>
+      <Footer showConsultation />
+    </>
+  );
+}
