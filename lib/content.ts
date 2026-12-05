@@ -1,4 +1,5 @@
 export const siteName = 'Internfy Technologies';
+export const siteLogo = '/internfy-logo.webp';
 export const contactPhone = '8102668655';
 export const whatsappUrl = `https://wa.me/91${contactPhone}`;
 

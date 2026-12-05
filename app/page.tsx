@@ -113,17 +113,24 @@ export default function Home() {
           <h2>One partner for <em>digital growth.</em></h2>
           <p className="muted">Services and software designed to work together.</p>
           <div className="cards">
-            {services.map(service => {
-              const Icon = serviceIcons[service.slug] ?? Sparkles;
-              return (
-                <Link className="service card" key={service.slug} href={`/services/${service.slug}`}>
-                  <span className="serviceicon"><Icon size={22} aria-hidden="true" /></span>
+            {services.map(service => (
+              <Link className="service card service-feature" key={service.slug} href={`/services/${service.slug}`}>
+                <img
+                  className="service-image"
+                  src={`/service-images/${service.slug}.webp`}
+                  alt=""
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="service-content">
                   <h3>{service.title}</h3>
                   <p>{service.desc}</p>
                   <b>Explore solution <ArrowUpRight size={15} aria-hidden="true" /></b>
-                </Link>
-              );
-            })}
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
 

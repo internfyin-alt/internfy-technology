@@ -234,6 +234,17 @@ section[id] { scroll-margin-top: 76px; }
 }
 .service { display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
 .service:hover { transform: translateY(-3px); border-color: #bdaaff86; }
+.service.service-feature { overflow: hidden; padding: 0; }
+.service-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.service-content { display: flex; flex: 1; flex-direction: column; padding: clamp(17px, 2vw, 23px); }
 .serviceicon {
   display: grid;
   place-items: center;

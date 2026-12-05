@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { contactPhone, services, siteName, whatsappUrl } from '@/lib/content';
+import { contactPhone, services, siteLogo, siteName, whatsappUrl } from '@/lib/content';
 
 export default function Footer({ showConsultation = false }: { showConsultation?: boolean }) {
   return (
@@ -21,7 +21,7 @@ export default function Footer({ showConsultation = false }: { showConsultation?
         <div className="footer-grid">
           <div className="footer-brand">
             <Link className="brand" href="/">
-              <img src="/logo.webp" alt="" width={38} height={38} />
+              <img src={siteLogo} alt="" width={38} height={38} />
               <span>{siteName}</span>
             </Link>
             <p>Web development, digital marketing, and business software for growing teams.</p>

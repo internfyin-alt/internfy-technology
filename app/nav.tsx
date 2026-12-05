@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
-import { siteName, whatsappUrl } from '@/lib/content';
+import { siteLogo, siteName, whatsappUrl } from '@/lib/content';
 
 export default function Nav() {
   return (
@@ -8,7 +8,7 @@ export default function Nav() {
       <header className="nav">
         <div className="wrap navinner">
           <Link href="/" className="brand">
-            <img src="/logo.webp" alt="" />
+            <img src={siteLogo} alt="" />
             <span className="brand-name">{siteName}</span>
           </Link>
           <nav aria-label="Main navigation">
