@@ -359,6 +359,10 @@ section[id] { scroll-margin-top: 76px; }
 .footer-grid nav a, .footer-contact a, .footer-bottom a { color: var(--muted); font-size: 14px; }
 .footer-grid nav a:hover, .footer-contact a:hover, .footer-bottom a:hover { color: var(--ink); }
 .footer-contact a { width: fit-content; }
+.footer-phone, .footer-office { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+.footer-phone svg, .footer-office svg { flex: none; margin-top: 3px; color: var(--accent); }
+.footer-office h3 { margin: 2px 0 4px; font-size: 12px; letter-spacing: .045em; }
+.footer-office address { color: var(--muted); font-size: 14px; font-style: normal; }
 .footer-contact .footer-whatsapp {
   display: flex;
   align-items: center;

@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
-import { services, siteName, whatsappUrl } from '@/lib/content';
+import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { contactPhone, services, siteName, whatsappUrl } from '@/lib/content';
 
 export default function Footer({ showConsultation = false }: { showConsultation?: boolean }) {
   return (
@@ -49,6 +49,16 @@ export default function Footer({ showConsultation = false }: { showConsultation?
 
           <div className="footer-contact">
             <h2>Contact</h2>
+            <a className="footer-phone" href={`tel:+91${contactPhone}`}>
+              <Phone size={16} aria-hidden="true" /> {contactPhone}
+            </a>
+            <div className="footer-office">
+              <MapPin size={17} aria-hidden="true" />
+              <div>
+                <h3>PATNA (HEAD OFFICE)</h3>
+                <address>House No-216, MIG, Near Malahi Pakri Chowk, Kankarbagh, Patna-800020, Bihar</address>
+              </div>
+            </div>
             <a className="footer-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={17} aria-hidden="true" /> Chat on WhatsApp
               <ArrowUpRight size={14} aria-hidden="true" />
