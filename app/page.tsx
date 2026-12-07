@@ -26,7 +26,7 @@ const previewNavigation = [
 ];
 
 const team = [
-  { name: 'Ujjwal Kumar', role: 'Digital Marketer' },
+  { name: 'Ujjwal Kumar', role: 'Digital Marketer', photo: '/team/ujjwal-kumar.webp' },
   { name: 'Pursottam Kumar', role: 'Web Developer', photo: '/team/pursottam-kumar.webp' },
   { name: 'Shekhar Kumar', role: 'Web Developer', photo: '/team/shekhar-kumar.webp' },
   { name: 'Shakshi Kumari', role: 'Sales', photo: '/team/shakshi-kumari.webp' },
@@ -34,7 +34,22 @@ const team = [
   { name: 'Ranjit Kumar', role: 'Digital Marketer' },
   { name: 'Golu Singh', role: 'Web Developer' },
   { name: 'Shalini Kumari', role: 'Web Developer', photo: '/team/shalini-kumari.webp' },
+  { name: 'Sonali Kumari' },
 ];
+
+function TeamAvatar({ name, photo }: { name: string; photo?: string }) {
+  return (
+    <div className="team-avatar">
+      {photo ? (
+        <img className="team-photo" src={photo} alt="" width={144} height={144} loading="lazy" decoding="async" />
+      ) : (
+        <span className="team-initials" aria-hidden="true">
+          {name.split(' ').map(part => part[0]).join('')}
+        </span>
+      )}
+    </div>
+  );
+}
 
 function WorkspacePreview() {
   return (
@@ -164,22 +179,22 @@ export default function Home() {
           </ol>
         </section>
 
+        <section id="founder" className="wrap section founder-section" aria-labelledby="founder-heading">
+          <h2 id="founder-heading">Founder</h2>
+          <div className="team-card founder-card">
+            <TeamAvatar name="Sonu Kumar" photo="/team/sonu-kumar.webp" />
+            <h3>Sonu Kumar</h3>
+          </div>
+        </section>
+
         <section id="team" className="wrap section team-section" aria-labelledby="team-heading">
           <h2 id="team-heading">Our <em>Team</em></h2>
           <ul className="team-grid" role="list">
             {team.map(({ name, role, photo }) => (
               <li className="team-card" key={name}>
-                <div className="team-avatar">
-                  {photo ? (
-                    <img className="team-photo" src={photo} alt="" width={144} height={144} loading="lazy" decoding="async" />
-                  ) : (
-                    <span className="team-initials" aria-hidden="true">
-                      {name.split(' ').map(part => part[0]).join('')}
-                    </span>
-                  )}
-                </div>
+                <TeamAvatar name={name} photo={photo} />
                 <h3>{name}</h3>
-                <p className="team-role">{role}</p>
+                {role && <p className="team-role">{role}</p>}
               </li>
             ))}
           </ul>
