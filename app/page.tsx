@@ -26,13 +26,14 @@ const previewNavigation = [
 ];
 
 const team = [
-  { name: 'Ujjwal Kumar', role: 'Digital Marketer', experience: '5+ years' },
-  { name: 'Pursottam Kumar', role: 'Web Developer', experience: '3+ years' },
-  { name: 'Shekhar Kumar', role: 'Web Developer', experience: '3.5 years', photo: '/team/shekhar-kumar.webp' },
-  { name: 'Sakshi Sukla', role: 'Sales', experience: '2+ years' },
-  { name: 'Ankit Kumar', role: 'Web Developer', experience: '1+ year' },
-  { name: 'Ranjit Kumar', role: 'Digital Marketer', experience: '2+ years' },
-  { name: 'Golu Sing', role: 'Web Developer', experience: '1+ year' },
+  { name: 'Ujjwal Kumar', role: 'Digital Marketer' },
+  { name: 'Pursottam Kumar', role: 'Web Developer', photo: '/team/pursottam-kumar.webp' },
+  { name: 'Shekhar Kumar', role: 'Web Developer', photo: '/team/shekhar-kumar.webp' },
+  { name: 'Shakshi Kumari', role: 'Sales', photo: '/team/shakshi-kumari.webp' },
+  { name: 'Ankit Kumar', role: 'Web Developer' },
+  { name: 'Ranjit Kumar', role: 'Digital Marketer' },
+  { name: 'Golu Singh', role: 'Web Developer' },
+  { name: 'Shalini Kumari', role: 'Web Developer', photo: '/team/shalini-kumari.webp' },
 ];
 
 function WorkspacePreview() {
@@ -166,7 +167,7 @@ export default function Home() {
         <section id="team" className="wrap section team-section" aria-labelledby="team-heading">
           <h2 id="team-heading">Our <em>Team</em></h2>
           <ul className="team-grid" role="list">
-            {team.map(({ name, role, experience, photo }) => (
+            {team.map(({ name, role, photo }) => (
               <li className="team-card" key={name}>
                 <div className="team-avatar">
                   {photo ? (
@@ -179,7 +180,6 @@ export default function Home() {
                 </div>
                 <h3>{name}</h3>
                 <p className="team-role">{role}</p>
-                <p className="team-experience">{experience} of experience</p>
               </li>
             ))}
           </ul>
