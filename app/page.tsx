@@ -37,6 +37,27 @@ const team = [
   { name: 'Sonali Kumari' },
 ];
 
+function ServiceCard({ service, action }: { service: (typeof services)[number]; action: string }) {
+  return (
+    <Link className="service card service-feature" href={`/services/${service.slug}`}>
+      <img
+        className="service-image"
+        src={`/service-images/${service.slug}.webp`}
+        alt=""
+        width={960}
+        height={540}
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="service-content">
+        <h3>{service.title}</h3>
+        <p>{service.desc}</p>
+        <b>{action} <ArrowUpRight size={15} aria-hidden="true" /></b>
+      </div>
+    </Link>
+  );
+}
+
 function TeamAvatar({ name, photo }: { name: string; photo?: string }) {
   return (
     <div className="team-avatar">
@@ -130,22 +151,7 @@ export default function Home() {
           <p className="muted">Services and software designed to work together.</p>
           <div className="cards">
             {services.map(service => (
-              <Link className="service card service-feature" key={service.slug} href={`/services/${service.slug}`}>
-                <img
-                  className="service-image"
-                  src={`/service-images/${service.slug}.webp`}
-                  alt=""
-                  width={960}
-                  height={540}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="service-content">
-                  <h3>{service.title}</h3>
-                  <p>{service.desc}</p>
-                  <b>Explore solution <ArrowUpRight size={15} aria-hidden="true" /></b>
-                </div>
-              </Link>
+              <ServiceCard key={service.slug} service={service} action="Explore solution" />
             ))}
           </div>
         </section>
@@ -156,11 +162,7 @@ export default function Home() {
             <h2>Run your business in <em>one workspace.</em></h2>
             <div className="cards product-cards">
               {services.slice(2).map(service => (
-                <Link className="service card" href={`/services/${service.slug}`} key={service.slug}>
-                  <h3>{service.title}</h3>
-                  <p>{service.desc}</p>
-                  <b>Learn more <ArrowUpRight size={15} aria-hidden="true" /></b>
-                </Link>
+                <ServiceCard key={service.slug} service={service} action="Learn more" />
               ))}
             </div>
             <Link className="btn" href="/login?signup=1">Create your workspace <ArrowUpRight size={16} aria-hidden="true" /></Link>
