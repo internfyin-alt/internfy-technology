@@ -6,7 +6,44 @@ import {
 import Nav from './nav';
 import Footer from './footer';
 import Projects from './projects';
-import { services, siteName } from '@/lib/content';
+import { contactPhone, services, siteLogo, siteName } from '@/lib/content';
+import { publicPageMetadata, siteUrl } from '@/lib/seo';
+
+const description = 'Internfy Technologies in Patna helps businesses build websites, reach customers through digital marketing, and manage CRM, billing, and automation.';
+
+export const metadata = publicPageMetadata({
+  path: '/',
+  title: 'Web Development & Digital Marketing',
+  description,
+});
+
+const structuredData = siteUrl && {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': new URL('#organization', siteUrl).href,
+      name: siteName,
+      url: siteUrl.href,
+      logo: new URL(siteLogo, siteUrl).href,
+      telephone: `+91${contactPhone}`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'House No-216, MIG, Near Malahi Pakri Chowk, Kankarbagh',
+        addressLocality: 'Patna',
+        addressRegion: 'Bihar',
+        postalCode: '800020',
+        addressCountry: 'IN',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      name: siteName,
+      url: siteUrl.href,
+      publisher: { '@id': new URL('#organization', siteUrl).href },
+    },
+  ],
+};
 
 const serviceIcons: Partial<Record<string, LucideIcon>> = {
   'digital-marketing': Megaphone,
@@ -123,6 +160,12 @@ function WorkspacePreview() {
 export default function Home() {
   return (
     <>
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }}
+        />
+      )}
       <Nav />
       <main>
         <div className="hero-backdrop">
