@@ -25,6 +25,12 @@ const previewNavigation = [
   { label: 'Reports', icon: BarChart3 },
 ];
 
+const processSteps = [
+  { title: 'Discover your goals', image: 'discover' },
+  { title: 'Build the right solution', image: 'build' },
+  { title: 'Launch, measure and improve', image: 'improve' },
+];
+
 const team = [
   { name: 'Ujjwal Kumar', role: 'Digital Marketer', photo: '/team/ujjwal-kumar.webp' },
   { name: 'Pursottam Kumar', role: 'Web Developer', photo: '/team/pursottam-kumar.webp' },
@@ -174,9 +180,15 @@ export default function Home() {
         <section id="process" className="wrap section">
           <span className="eyebrow">How it works</span>
           <h2>From idea to impact.</h2>
-          <ol className="cards process-list">
-            {['Discover your goals', 'Build the right solution', 'Launch, measure and improve'].map((step, index) => (
-              <li className="card" key={step}><span className="serviceicon" aria-hidden="true">{index + 1}</span><h3>{step}</h3></li>
+          <ol className="cards process-list" role="list">
+            {processSteps.map(({ title, image }, index) => (
+              <li className="card process-card" key={title}>
+                <img className="service-image" src={`/process-images/${image}.webp`} alt="" width={960} height={540} loading="lazy" decoding="async" />
+                <div className="process-step">
+                  <span className="serviceicon" aria-hidden="true">{index + 1}</span>
+                  <h3>{title}</h3>
+                </div>
+              </li>
             ))}
           </ol>
         </section>
