@@ -28,7 +28,7 @@ const previewNavigation = [
 const team = [
   { name: 'Ujjwal Kumar', role: 'Digital Marketer', experience: '5+ years' },
   { name: 'Pursottam Kumar', role: 'Web Developer', experience: '3+ years' },
-  { name: 'Shekhar Kumar', role: 'Web Developer', experience: '3.5 years' },
+  { name: 'Shekhar Kumar', role: 'Web Developer', experience: '3.5 years', photo: '/team/shekhar-kumar.webp' },
   { name: 'Sakshi Sukla', role: 'Sales', experience: '2+ years' },
   { name: 'Ankit Kumar', role: 'Web Developer', experience: '1+ year' },
   { name: 'Ranjit Kumar', role: 'Digital Marketer', experience: '2+ years' },
@@ -165,12 +165,18 @@ export default function Home() {
 
         <section id="team" className="wrap section team-section" aria-labelledby="team-heading">
           <h2 id="team-heading">Our <em>Team</em></h2>
-          <ul className="cards team-grid" role="list">
-            {team.map(({ name, role, experience }) => (
-              <li className="card team-card" key={name}>
-                <span className="team-initials" aria-hidden="true">
-                  {name.split(' ').map(part => part[0]).join('')}
-                </span>
+          <ul className="team-grid" role="list">
+            {team.map(({ name, role, experience, photo }) => (
+              <li className="team-card" key={name}>
+                <div className="team-avatar">
+                  {photo ? (
+                    <img className="team-photo" src={photo} alt="" width={144} height={144} loading="lazy" decoding="async" />
+                  ) : (
+                    <span className="team-initials" aria-hidden="true">
+                      {name.split(' ').map(part => part[0]).join('')}
+                    </span>
+                  )}
+                </div>
                 <h3>{name}</h3>
                 <p className="team-role">{role}</p>
                 <p className="team-experience">{experience} of experience</p>
