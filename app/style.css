@@ -429,6 +429,8 @@ section[id] { scroll-margin-top: 76px; }
 }
 .footer-whatsapp svg { flex: none; }
 .footer-contact .footer-whatsapp:hover { background: #4de89829; }
+.footer-linkedin { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; }
+.footer-linkedin svg { flex: none; }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Linkedin, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { contactPhone, services, siteLogo, siteName, whatsappUrl } from '@/lib/content';
 
 export default function Footer({ showConsultation = false }: { showConsultation?: boolean }) {
@@ -62,6 +62,14 @@ export default function Footer({ showConsultation = false }: { showConsultation?
             <a className="footer-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
               <MessageCircle size={17} aria-hidden="true" /> Chat on WhatsApp
               <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+            <a
+              className="footer-linkedin"
+              href="https://www.linkedin.com/company/internfy-technologies/posts/?viewAsMember=true"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Linkedin size={17} aria-hidden="true" /> Follow us on LinkedIn
             </a>
             <Link href="/contact">Send an inquiry</Link>
           </div>
