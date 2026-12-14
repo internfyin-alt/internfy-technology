@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import Link from 'next/link';
 import { ArrowUpRight, Images } from 'lucide-react';
 import { featuredProjects, projectScreenshotBucket, type CompletedProject } from '@/lib/projects';
 
@@ -30,7 +31,9 @@ export default async function Projects() {
   return (
     <section id="projects" className="project-section" aria-labelledby="projects-heading">
       <div className="wrap section">
-        <h2 id="projects-heading">Completed <em>Projects</em></h2>
+        <span className="eyebrow project-kicker">Selected work</span>
+        <h2 id="projects-heading">Thoughtful work. <em>Built to be useful.</em></h2>
+        <p className="muted project-intro">A look at digital experiences we have helped bring to life. Every project starts with understanding the people it needs to serve.</p>
         {projects.length > 0 ? (
           <ul className="cards project-grid" role="list">
             {projects.map(project => (
@@ -40,6 +43,11 @@ export default async function Projects() {
                   <p className="eyebrow">{project.category}</p>
                   <h3>{project.title}</h3>
                   {project.description && <p className="muted">{project.description}</p>}
+                  {'slug' in project && (
+                    <Link className="case-study-link" href={`/projects/${project.slug}`}>
+                      Read case study <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  )}
                   {project.project_url && (
                     <a href={project.project_url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.title}`}>
                       Visit project <ArrowUpRight size={15} aria-hidden="true" />

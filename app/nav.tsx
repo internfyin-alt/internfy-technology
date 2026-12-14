@@ -13,8 +13,8 @@ export default function Nav() {
           </Link>
           <nav aria-label="Main navigation">
             <Link href="/">Home</Link>
+            <Link href="/#products">AI Products</Link>
             <Link href="/#services">Services</Link>
-            <Link href="/#products">Products</Link>
             <Link href="/#projects">Projects</Link>
             <Link href="/#process">How it works</Link>
             <Link href="/#team">Our Team</Link>
