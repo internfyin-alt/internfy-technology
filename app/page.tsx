@@ -101,6 +101,7 @@ const team = [
   { name: 'Shekhar Kumar', role: 'Web Developer', photo: '/team/shekhar-kumar.webp' },
   { name: 'Shakshi Kumari', role: 'Sales', photo: '/team/shakshi-kumari.webp' },
   { name: 'Ankit Kumar', role: 'Web Developer' },
+  { name: 'Ankush Raj', role: 'Web Developer', photo: '/team/ankush-raj.webp' },
   { name: 'Ranjit Kumar', role: 'Digital Marketer' },
   { name: 'Sushil Kumar Suman', role: 'Digital Marketer', photo: '/team/sushil-kumar-suman.webp' },
   { name: 'Golu Singh', role: 'Web Developer' },
