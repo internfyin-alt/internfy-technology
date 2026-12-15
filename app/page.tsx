@@ -97,7 +97,6 @@ const faqs = [
 ];
 
 const team = [
-  { name: 'Ujjwal Kumar', role: 'Digital Marketer', photo: '/team/ujjwal-kumar.webp' },
   { name: 'Pursottam Kumar', role: 'Web Developer', photo: '/team/pursottam-kumar.webp' },
   { name: 'Shekhar Kumar', role: 'Web Developer', photo: '/team/shekhar-kumar.webp' },
   { name: 'Shakshi Kumari', role: 'Sales', photo: '/team/shakshi-kumari.webp' },
